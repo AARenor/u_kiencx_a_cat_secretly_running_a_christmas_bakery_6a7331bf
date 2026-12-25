@@ -25,8 +25,8 @@ def main():
         raise ValueError("assets/entry.png exceeds the one MiB gate")
     if data[:8] != b"\x89PNG\r\n\x1a\n" or len(data) < 33:
         raise ValueError("assets/entry.png must be a whole PNG")
-    if data[12:16] != b"IHDR":
-        raise ValueError("assets/entry.png has no PNG header")
+    if data[8:12] != b"\x00\x00\x00\r" or data[12:16] != b"IHDR":
+        raise ValueError("assets/entry.png has no valid IHDR chunk")
     if struct.unpack(">II", data[16:24]) != (WIDTH, HEIGHT):
         raise ValueError("assets/entry.png must be 1024 by 1024 pixels")
     if data[-8:] != b"IEND\xaeB\x60\x82":
